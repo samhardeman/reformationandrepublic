@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reformation and Republic</title>
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180'/%3E%3Cpath fill='%23ff4000' d='M24 30h32v10H24zM29 44h22v94H29zM24 142h32v10H24zM124 30h32v10h-32zM129 44h22v94h-22zM124 142h32v10h-32zM64 152V72Q64 44 90 28 116 44 116 72V152H91.5V108H100V82H91.5V60H88.5V82H80V108H88.5V152z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ember: #ff4000;
+    --logo: min(56vw, 48vh);
+    --type: min(6.5vh, 8vw);   /* height of the running words */
+    --pace: 1.5s;              /* higher = slower */
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #000; overflow: hidden; }
+
+  body { display: flex; flex-direction: column; justify-content: space-between; align-items: center; }
+
+  /* running bands: each strip is one word wider than the screen and slides by exactly one word */
+  .band { width: 100%; padding: 1.4vh 0; }
+  .band div {
+    --word: calc(var(--type) * var(--ratio));
+    height: var(--type); --spare: calc(var(--type) * 2);   /* extra past each edge so the glow never fades there */
+    width: calc(100vw + var(--word) + var(--spare) * 2); margin-left: calc(var(--spare) * -1);
+    background: var(--img) 0 0 / var(--word) 100% repeat-x;
+    animation: slide calc(var(--ratio) * var(--pace)) linear infinite;
+    filter: drop-shadow(0 0 calc(var(--type) * .22) #ff400099) drop-shadow(0 0 calc(var(--type) * .5) #ff4000a0);
+    will-change: transform;
+  }
+  .top div    { --ratio: 10.9781; --img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -12 7531 710' preserveAspectRatio='none'%3E%3Cpath fill='%23ff4000' d='M0 686V-2H431Q508 -2 560 29Q611 60 637 110Q663 160 663 218Q663 284 632 336Q601 387 548 418L683 686H435L330 455H221V686ZM221 302H376Q402 302 420 282Q438 261 438 227Q438 206 430 190Q422 174 408 164Q394 155 376 155H221ZM703 686V-2H1298V163H924V258H1244V416H924V521H1305V686ZM1325 686V-2H1881V163H1546V281H1834V439H1546V686ZM2252 698Q2135 698 2052 658Q1969 618 1925 538Q1881 459 1881 342Q1881 224 1925 145Q1969 66 2052 26Q2135 -14 2252 -14Q2370 -14 2453 26Q2536 66 2580 145Q2624 224 2624 342Q2624 459 2580 538Q2536 618 2453 658Q2370 698 2252 698ZM2252 533Q2288 533 2316 522Q2343 510 2362 489Q2380 468 2389 438Q2398 409 2398 374V310Q2398 275 2389 246Q2380 216 2362 195Q2343 174 2316 162Q2288 151 2252 151Q2216 151 2188 162Q2161 174 2143 195Q2125 216 2116 246Q2107 275 2107 310V374Q2107 409 2116 438Q2125 468 2143 489Q2161 510 2188 522Q2216 533 2252 533ZM2644 686V-2H3075Q3152 -2 3204 29Q3255 60 3281 110Q3307 160 3307 218Q3307 284 3276 336Q3245 387 3192 418L3327 686H3079L2974 455H2865V686ZM2865 302H3020Q3046 302 3064 282Q3082 261 3082 227Q3082 206 3074 190Q3066 174 3052 164Q3038 155 3020 155H2865ZM3347 686V-2H3655L3718 240Q3722 253 3730 283Q3737 313 3746 348Q3754 383 3761 413H3769Q3774 391 3782 360Q3789 330 3797 298Q3805 266 3811 240L3874 -2H4171V686H3960V438Q3960 398 3960 356Q3961 313 3962 275Q3962 237 3962 212H3954Q3951 232 3946 259Q3940 286 3934 312Q3928 339 3922 359L3833 686H3668L3578 359Q3573 339 3566 312Q3560 286 3555 259Q3550 232 3546 213H3538Q3539 238 3540 276Q3541 314 3542 356Q3542 398 3542 438V686ZM4191 686 4442 -2H4699L4950 686H4716L4687 589H4446L4417 686ZM4492 435H4642L4609 325Q4605 313 4600 296Q4595 279 4590 260Q4585 241 4580 222Q4575 204 4571 190H4563Q4559 208 4552 231Q4546 254 4539 278Q4532 303 4525 325ZM5126 686V174H4900V-2H5572V174H5347V686ZM5592 686V-2H5813V686ZM6204 698Q6087 698 6004 658Q5921 618 5877 538Q5833 459 5833 342Q5833 224 5877 145Q5921 66 6004 26Q6087 -14 6204 -14Q6322 -14 6405 26Q6488 66 6532 145Q6576 224 6576 342Q6576 459 6532 538Q6488 618 6405 658Q6322 698 6204 698ZM6204 533Q6240 533 6268 522Q6295 510 6314 489Q6332 468 6341 438Q6350 409 6350 374V310Q6350 275 6341 246Q6332 216 6314 195Q6295 174 6268 162Q6240 151 6204 151Q6168 151 6140 162Q6113 174 6095 195Q6077 216 6068 246Q6059 275 6059 310V374Q6059 409 6068 438Q6077 468 6095 489Q6113 510 6140 522Q6168 533 6204 533ZM6596 686V-2H6784L6998 245Q7007 255 7022 274Q7037 293 7052 312Q7068 332 7076 344L7081 342Q7080 314 7080 286Q7080 259 7080 245V-2H7281V686H7094L6853 411Q6836 391 6824 374Q6812 358 6801 343L6796 345Q6797 364 6797 383Q6797 402 6797 411V686Z'/%3E%3C/svg%3E"); }
+  .bottom div { --ratio: 7.4825; --img: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -12 5133 710' preserveAspectRatio='none'%3E%3Cpath fill='%23ff4000' d='M0 686V-2H431Q508 -2 560 29Q611 60 637 110Q663 160 663 218Q663 284 632 336Q601 387 548 418L683 686H435L330 455H221V686ZM221 302H376Q402 302 420 282Q438 261 438 227Q438 206 430 190Q422 174 408 164Q394 155 376 155H221ZM703 686V-2H1298V163H924V258H1244V416H924V521H1305V686ZM1325 686V-2H1731Q1796 -2 1846 28Q1895 57 1923 109Q1951 161 1951 230Q1951 301 1922 354Q1894 406 1844 435Q1795 464 1731 464H1546V686ZM1546 303H1657Q1692 303 1710 285Q1727 267 1727 232Q1727 208 1720 192Q1712 177 1696 169Q1681 161 1657 161H1546ZM2314 698Q2206 698 2130 666Q2053 633 2012 568Q1971 504 1971 409V-2H2192V406Q2192 461 2222 497Q2252 533 2313 533Q2374 533 2404 497Q2435 461 2435 406V-2H2656V409Q2656 504 2616 568Q2575 633 2498 666Q2422 698 2314 698ZM2676 686V-2H3134Q3186 -2 3229 20Q3272 41 3298 79Q3324 117 3324 167Q3324 217 3308 249Q3292 281 3266 300Q3240 318 3209 327V331Q3245 339 3274 358Q3304 378 3322 413Q3340 448 3340 503Q3340 558 3313 599Q3286 640 3241 663Q3196 686 3140 686ZM2897 526H3065Q3088 526 3102 510Q3116 494 3116 462Q3116 447 3110 434Q3103 422 3092 415Q3080 408 3065 408H2897ZM2897 266H3049Q3065 266 3076 258Q3087 251 3094 237Q3100 223 3100 202Q3100 180 3085 164Q3070 149 3049 149H2897ZM3360 686V-2H3581V510H3934V686ZM3954 686V-2H4175V686ZM4552 698Q4435 698 4356 658Q4276 618 4236 538Q4195 459 4195 342Q4195 166 4286 76Q4376 -14 4552 -14Q4652 -14 4726 20Q4801 53 4842 119Q4883 185 4883 281H4672Q4672 241 4658 212Q4644 183 4618 167Q4591 151 4551 151Q4504 151 4476 171Q4447 191 4434 227Q4421 263 4421 310V374Q4421 421 4434 457Q4448 493 4476 513Q4504 533 4549 533Q4593 533 4622 518Q4650 503 4664 474Q4679 446 4679 407H4883Q4883 501 4844 566Q4805 631 4731 664Q4657 698 4552 698Z'/%3E%3C/svg%3E"); animation-direction: reverse; }
+  @keyframes slide { from { transform: translateX(calc(var(--word) * -1)); } to { transform: translateX(0); } }
+
+  /* film grain: one oversized sheet of noise, jumped to a new spot 12 times a second */
+  .grain {
+    position: fixed; inset: -512px; pointer-events: none; z-index: 9;
+    animation: grain 1s steps(1) infinite; will-change: transform;
+  }
+  @keyframes grain { 0.00% { transform: translate(-259px, -190px); } 8.33% { transform: translate(-395px, 238px); } 16.67% { transform: translate(-95px, -10px); } 25.00% { transform: translate(-342px, -408px); } 33.33% { transform: translate(-432px, -480px); } 41.67% { transform: translate(-89px, 62px); } 50.00% { transform: translate(439px, -204px); } 58.33% { transform: translate(319px, 283px); } 66.67% { transform: translate(-440px, -273px); } 75.00% { transform: translate(32px, 49px); } 83.33% { transform: translate(-132px, -217px); } 91.67% { transform: translate(298px, -324px); } }
+
+  .logo { position: relative; width: var(--logo); aspect-ratio: 132 / 124; }
+  .logo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: var(--ember); }
+  .glow { animation: breathe 5s ease-in-out infinite; }
+  .near { filter: blur(calc(var(--logo) * .035)); opacity: .8; }
+  .far  { filter: blur(calc(var(--logo) * .16)) drop-shadow(0 0 0 #ff4000); opacity: .75; }
+  @keyframes breathe { 50% { opacity: .65; } }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  @media (prefers-reduced-motion: reduce) { .glow, .band div, .grain { animation: none; } }
+</style>
+</head>
+<body>
+<h1 class="sr">Reformation and Republic</h1>
+<svg style="display:none" aria-hidden="true">
+    <symbol id="logo" viewBox="24 28 132 124">
+      <path d="M24 30h32v10H24zM29 44h22v94H29zM24 142h32v10H24zM124 30h32v10h-32zM129 44h22v94h-22zM124 142h32v10h-32z"/>
+      <path d="M64 152V72Q64 44 90 28 116 44 116 72V152H91.5V108H100V82H91.5V60H88.5V82H80V108H88.5V152z"/>
+      <circle cx="90" cy="88" r="3"/>
+    </symbol>
+</svg>
+<div class="band top" aria-hidden="true"><div></div></div>
+<main>
+  <div class="logo" aria-hidden="true">
+    <div class="glow">
+      <svg class="far"><use href="#logo"/></svg>
+      <svg class="near"><use href="#logo"/></svg>
+    </div>
+    <svg><use href="#logo"/></svg>
+  </div>
+</main>
+<div class="band bottom" aria-hidden="true"><div></div></div>
+<div class="grain" id="grain" aria-hidden="true"></div>
+<script>
+  // Draws the grain: random light and dark specks on a 512px tile.
+  const GRAIN = 0.1;   // strength: 0 is none, 0.2 is heavy
+  const tile = document.createElement('canvas');
+  tile.width = tile.height = 512;
+  const ctx = tile.getContext('2d');
+  const img = ctx.createImageData(512, 512);
+  for (let i = 0; i < img.data.length; i += 4) {
+    const n = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
+    img.data[i] = img.data[i + 1] = img.data[i + 2] = n > 0 ? 255 : 0;
+    img.data[i + 3] = Math.min(255, Math.abs(n) * GRAIN * 255);
+  }
+  ctx.putImageData(img, 0, 0);
+  document.getElementById('grain').style.backgroundImage = `url(${tile.toDataURL()})`;
+</script>
+</body>
+</html>
