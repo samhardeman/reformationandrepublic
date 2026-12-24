@@ -73,15 +73,15 @@
 <div class="band bottom" aria-hidden="true"><div></div></div>
 <div class="grain" id="grain" aria-hidden="true"></div>
 <script>
-  // Draws the grain: random light and dark specks on a 512px tile.
-  const GRAIN = 0.1;   // strength: 0 is none, 0.2 is heavy
+  // Draws the grain: random orange and black specks on a 512px tile.
+  const GRAIN = 0.16;   // strength: 0 is none, 0.2 is heavy
   const tile = document.createElement('canvas');
   tile.width = tile.height = 512;
   const ctx = tile.getContext('2d');
   const img = ctx.createImageData(512, 512);
   for (let i = 0; i < img.data.length; i += 4) {
     const n = (Math.random() + Math.random() + Math.random() - 1.5) * 2;
-    img.data[i] = img.data[i + 1] = img.data[i + 2] = n > 0 ? 255 : 0;
+    if (n > 0) { img.data[i] = 255; img.data[i + 1] = 64; }   // orange #ff4000; the rest stay black
     img.data[i + 3] = Math.min(255, Math.abs(n) * GRAIN * 255);
   }
   ctx.putImageData(img, 0, 0);
